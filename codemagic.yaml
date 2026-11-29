@@ -43,3 +43,13 @@ workflows:
           ls -lh NinebotDashX-2.0.0-unsigned.ipa
     artifacts:
       - NinebotDashX/NinebotDashX-2.0.0-unsigned.ipa
+  ninebotkey-build:
+    name: Build NinebotKey IPA
+    max_build_duration: 60
+    scripts:
+      - name: Build unsigned via swiftc
+        script: |
+          cd NinebotKey
+          bash build_ipa.sh
+    artifacts:
+      - NinebotKey/build/NinebotKey-unsigned.ipa
